@@ -1,0 +1,887 @@
+[
+    {
+        "label": "Flask",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "redirect",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "session",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "Blueprint",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "redirect",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "render_template",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "request",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "session",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "url_for",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "abort",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "render_template_string",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "Response",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "Blueprint",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "redirect",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "render_template",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "render_template_string",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "request",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "session",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "url_for",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "Blueprint",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "render_template",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "request",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "redirect",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "url_for",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "flash",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "current_app",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "redirect",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "render_template",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "request",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "session",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "url_for",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "render_template_string",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "Config",
+        "importPath": "config",
+        "description": "config",
+        "isExtraImport": true,
+        "detail": "config",
+        "documentation": {}
+    },
+    {
+        "label": "db",
+        "importPath": "models",
+        "description": "models",
+        "isExtraImport": true,
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "Settings",
+        "importPath": "models",
+        "description": "models",
+        "isExtraImport": true,
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "Employee",
+        "importPath": "models",
+        "description": "models",
+        "isExtraImport": true,
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "Attendance",
+        "importPath": "models",
+        "description": "models",
+        "isExtraImport": true,
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "Announcement",
+        "importPath": "models",
+        "description": "models",
+        "isExtraImport": true,
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "AnnouncementComment",
+        "importPath": "models",
+        "description": "models",
+        "isExtraImport": true,
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "LeaveRequest",
+        "importPath": "models",
+        "description": "models",
+        "isExtraImport": true,
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "PayrollHistory",
+        "importPath": "models",
+        "description": "models",
+        "isExtraImport": true,
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "Job",
+        "importPath": "models",
+        "description": "models",
+        "isExtraImport": true,
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "JobApplication",
+        "importPath": "models",
+        "description": "models",
+        "isExtraImport": true,
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "db",
+        "importPath": "models",
+        "description": "models",
+        "isExtraImport": true,
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "Job",
+        "importPath": "models",
+        "description": "models",
+        "isExtraImport": true,
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "Applicant",
+        "importPath": "models",
+        "description": "models",
+        "isExtraImport": true,
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "JobApplication",
+        "importPath": "models",
+        "description": "models",
+        "isExtraImport": true,
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "auth_bp",
+        "importPath": "routes_auth",
+        "description": "routes_auth",
+        "isExtraImport": true,
+        "detail": "routes_auth",
+        "documentation": {}
+    },
+    {
+        "label": "RESET_REQUESTS",
+        "importPath": "routes_auth",
+        "description": "routes_auth",
+        "isExtraImport": true,
+        "detail": "routes_auth",
+        "documentation": {}
+    },
+    {
+        "label": "careers_bp",
+        "importPath": "routes_careers",
+        "description": "routes_careers",
+        "isExtraImport": true,
+        "detail": "routes_careers",
+        "documentation": {}
+    },
+    {
+        "label": "setup_admin_routes",
+        "importPath": "routes_admin",
+        "description": "routes_admin",
+        "isExtraImport": true,
+        "detail": "routes_admin",
+        "documentation": {}
+    },
+    {
+        "label": "setup_employee_routes",
+        "importPath": "routes_employee",
+        "description": "routes_employee",
+        "isExtraImport": true,
+        "detail": "routes_employee",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "load_dotenv",
+        "importPath": "dotenv",
+        "description": "dotenv",
+        "isExtraImport": true,
+        "detail": "dotenv",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "date",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "date",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "SQLAlchemy",
+        "importPath": "flask_sqlalchemy",
+        "description": "flask_sqlalchemy",
+        "isExtraImport": true,
+        "detail": "flask_sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "os,",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os.",
+        "description": "os.",
+        "detail": "os.",
+        "documentation": {}
+    },
+    {
+        "label": "numpy",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "numpy",
+        "description": "numpy",
+        "detail": "numpy",
+        "documentation": {}
+    },
+    {
+        "label": "func",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "IntegrityError",
+        "importPath": "sqlalchemy.exc",
+        "description": "sqlalchemy.exc",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.exc",
+        "documentation": {}
+    },
+    {
+        "label": "month_range",
+        "importPath": "utils",
+        "description": "utils",
+        "isExtraImport": true,
+        "detail": "utils",
+        "documentation": {}
+    },
+    {
+        "label": "get_face_encoding",
+        "importPath": "utils",
+        "description": "utils",
+        "isExtraImport": true,
+        "detail": "utils",
+        "documentation": {}
+    },
+    {
+        "label": "haversine",
+        "importPath": "utils",
+        "description": "utils",
+        "isExtraImport": true,
+        "detail": "utils",
+        "documentation": {}
+    },
+    {
+        "label": "secure_filename",
+        "importPath": "werkzeug.utils",
+        "description": "werkzeug.utils",
+        "isExtraImport": true,
+        "detail": "werkzeug.utils",
+        "documentation": {}
+    },
+    {
+        "label": "math",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "math",
+        "description": "math",
+        "detail": "math",
+        "documentation": {}
+    },
+    {
+        "label": "index",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def index():\n    if session.get('logged_in'):\n        if session.get('role') == 'Admin':\n            return redirect('/dashboard') # تم التوجيه إلى لوحة التحكم الرئيسية dashboard المتاحة في السيرفر\n        return redirect('/emp_dashboard')\n    return redirect('/login') # التوجيه التلقائي لصفحة تسجيل الدخول إذا لم يسجل دخوله بعد\ndef init_db():\n    db.create_all()\n    if db.session.get(Settings, 1) is None:\n        db.session.add(Settings(id=1, lat=30.0444, lng=31.2357, radius=20000))",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "init_db",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def init_db():\n    db.create_all()\n    if db.session.get(Settings, 1) is None:\n        db.session.add(Settings(id=1, lat=30.0444, lng=31.2357, radius=20000))\n    if Employee.query.filter_by(username=\"admin\").first() is None:\n        db.session.add(Employee(username=\"admin\", password=\"123\", name=\"المدير العام\", role=\"Admin\", dept=\"عام\"))\n    db.session.commit()\nwith app.app_context():\n    init_db()\nif __name__ == '__main__':",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "app = Flask(__name__, static_folder=\"static\", static_url_path=\"/static\")\napp.config.from_object(Config)\ndb.init_app(app)\nUPLOAD_FOLDER = os.path.join(app.static_folder, \"uploads\")\nos.makedirs(UPLOAD_FOLDER, exist_ok=True)\n# 2. تسجيل الـ Blueprints\napp.register_blueprint(auth_bp)\napp.register_blueprint(careers_bp)  # <-- سجلنا الـ Blueprint هنا لكي يعمل مسار /careers\n# 3. تشغيل مسارات الإدارة والموظفين المعتمدة على الدوال\n# التعديل هنا: قمنا بتمرير Job و JobApplication في نهاية دالة setup_admin_routes لتفعيل الصفحات",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "UPLOAD_FOLDER",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "UPLOAD_FOLDER = os.path.join(app.static_folder, \"uploads\")\nos.makedirs(UPLOAD_FOLDER, exist_ok=True)\n# 2. تسجيل الـ Blueprints\napp.register_blueprint(auth_bp)\napp.register_blueprint(careers_bp)  # <-- سجلنا الـ Blueprint هنا لكي يعمل مسار /careers\n# 3. تشغيل مسارات الإدارة والموظفين المعتمدة على الدوال\n# التعديل هنا: قمنا بتمرير Job و JobApplication في نهاية دالة setup_admin_routes لتفعيل الصفحات\nsetup_admin_routes(app, db, Employee, Attendance, Settings, LeaveRequest, PayrollHistory, Announcement, AnnouncementComment, UPLOAD_FOLDER, Job, JobApplication)\nsetup_employee_routes(app, db, Employee, Attendance, Settings, LeaveRequest, PayrollHistory, Announcement, AnnouncementComment, UPLOAD_FOLDER)\n# 4. إضافة مسار رئيسي لعلاج مشكلة الـ 404 وتوجيه المستخدم تلقائياً",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "Config",
+        "kind": 6,
+        "importPath": "config",
+        "description": "config",
+        "peekOfCode": "class Config:\n    SECRET_KEY = \"mahmoud_123_safe\"\n    # رابط الاتصال بقاعدة البيانات باستخدام مستخدم أودو\n    SQLALCHEMY_DATABASE_URI = \"postgresql://odoo17:odoo17@localhost:5432/hr_map_db\"\n    SQLALCHEMY_TRACK_MODIFICATIONS = False\n    # إعدادات البريد الإلكتروني (Gmail SMTP)\n    MAIL_SERVER = \"smtp.gmail.com\"\n    MAIL_PORT = 587\n    MAIL_USE_TLS = True\n    MAIL_USERNAME = \"hr.system0100@gmail.com\"",
+        "detail": "config",
+        "documentation": {}
+    },
+    {
+        "label": "BASE_DIR",
+        "kind": 5,
+        "importPath": "config",
+        "description": "config",
+        "peekOfCode": "BASE_DIR = Path(__file__).resolve().parent\nclass Config:\n    SECRET_KEY = \"mahmoud_123_safe\"\n    # رابط الاتصال بقاعدة البيانات باستخدام مستخدم أودو\n    SQLALCHEMY_DATABASE_URI = \"postgresql://odoo17:odoo17@localhost:5432/hr_map_db\"\n    SQLALCHEMY_TRACK_MODIFICATIONS = False\n    # إعدادات البريد الإلكتروني (Gmail SMTP)\n    MAIL_SERVER = \"smtp.gmail.com\"\n    MAIL_PORT = 587\n    MAIL_USE_TLS = True",
+        "detail": "config",
+        "documentation": {}
+    },
+    {
+        "label": "jobs_list",
+        "kind": 2,
+        "importPath": "jobs_routes",
+        "description": "jobs_routes",
+        "peekOfCode": "def jobs_list():\n    return \"Jobs List\"",
+        "detail": "jobs_routes",
+        "documentation": {}
+    },
+    {
+        "label": "jobs_bp",
+        "kind": 5,
+        "importPath": "jobs_routes",
+        "description": "jobs_routes",
+        "peekOfCode": "jobs_bp = Blueprint('jobs_bp', __name__)\n# أضف مسارات الوظائف (Routes) الخاصة بك هنا\n@jobs_bp.route('/jobs')\ndef jobs_list():\n    return \"Jobs List\"",
+        "detail": "jobs_routes",
+        "documentation": {}
+    },
+    {
+        "label": "TemplateAccessMixin",
+        "kind": 6,
+        "importPath": "models",
+        "description": "models",
+        "peekOfCode": "class TemplateAccessMixin:\n    def __getitem__(self, key):\n        value = getattr(self, key)\n        if hasattr(value, \"isoformat\"):\n            return value.isoformat()\n        return value\nclass Settings(TemplateAccessMixin, db.Model):\n    __tablename__ = \"settings\"\n    id = db.Column(db.Integer, primary_key=True, default=1)\n    lat = db.Column(db.Float)",
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "Settings",
+        "kind": 6,
+        "importPath": "models",
+        "description": "models",
+        "peekOfCode": "class Settings(TemplateAccessMixin, db.Model):\n    __tablename__ = \"settings\"\n    id = db.Column(db.Integer, primary_key=True, default=1)\n    lat = db.Column(db.Float)\n    lng = db.Column(db.Float)\n    radius = db.Column(db.Integer)\nclass Employee(TemplateAccessMixin, db.Model):\n    __tablename__ = \"employees\"\n    id = db.Column(db.Integer, primary_key=True)\n    name = db.Column(db.Unicode(150), nullable=False)",
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "Employee",
+        "kind": 6,
+        "importPath": "models",
+        "description": "models",
+        "peekOfCode": "class Employee(TemplateAccessMixin, db.Model):\n    __tablename__ = \"employees\"\n    id = db.Column(db.Integer, primary_key=True)\n    name = db.Column(db.Unicode(150), nullable=False)\n    username = db.Column(db.Unicode(80), unique=True, nullable=False, index=True)\n    password = db.Column(db.Unicode(255), nullable=False)\n    dept = db.Column(db.Unicode(100))\n    role = db.Column(db.Unicode(20), nullable=False, default=\"Employee\")\n    photo = db.Column(db.Unicode(255))\n    face_encoding = db.Column(db.UnicodeText)",
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "Attendance",
+        "kind": 6,
+        "importPath": "models",
+        "description": "models",
+        "peekOfCode": "class Attendance(TemplateAccessMixin, db.Model):\n    __tablename__ = \"attendance\"\n    id = db.Column(db.Integer, primary_key=True)\n    user_id = db.Column(db.Integer, db.ForeignKey(\"employees.id\", ondelete=\"CASCADE\"))\n    date = db.Column(db.Date, nullable=False, index=True)\n    time = db.Column(db.Time)\n    check_out_time = db.Column(db.Time)\n    work_hours = db.Column(db.Float, nullable=False, default=0.0)\n    lat = db.Column(db.Float)\n    lng = db.Column(db.Float)",
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "LeaveRequest",
+        "kind": 6,
+        "importPath": "models",
+        "description": "models",
+        "peekOfCode": "class LeaveRequest(TemplateAccessMixin, db.Model):\n    __tablename__ = \"leave_requests\"\n    id = db.Column(db.Integer, primary_key=True)\n    user_id = db.Column(db.Integer, db.ForeignKey(\"employees.id\", ondelete=\"CASCADE\"))\n    leave_type = db.Column(db.Unicode(100))\n    start_date = db.Column(db.Date)\n    end_date = db.Column(db.Date)\n    reason = db.Column(db.UnicodeText)\n    status = db.Column(db.Unicode(20), nullable=False, default=\"Pending\")\n    request_date = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)",
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "PayrollHistory",
+        "kind": 6,
+        "importPath": "models",
+        "description": "models",
+        "peekOfCode": "class PayrollHistory(TemplateAccessMixin, db.Model):\n    __tablename__ = \"payroll_history\"\n    id = db.Column(db.Integer, primary_key=True)\n    user_id = db.Column(db.Integer, db.ForeignKey(\"employees.id\", ondelete=\"CASCADE\"))\n    month = db.Column(db.Unicode(7), nullable=False, index=True)\n    total_hours = db.Column(db.Float, nullable=False, default=0.0)\n    hourly_rate = db.Column(db.Float, nullable=False, default=0.0)\n    basic_salary = db.Column(db.Float, nullable=False, default=0.0)\n    bonus = db.Column(db.Float, nullable=False, default=0.0)\n    deduction = db.Column(db.Float, nullable=False, default=0.0)",
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "Announcement",
+        "kind": 6,
+        "importPath": "models",
+        "description": "models",
+        "peekOfCode": "class Announcement(TemplateAccessMixin, db.Model):\n    __tablename__ = \"announcements\"\n    id = db.Column(db.Integer, primary_key=True)\n    title = db.Column(db.Unicode(200), nullable=False)\n    message = db.Column(db.UnicodeText, nullable=False)\n    created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)\n    comments = db.relationship(\n        \"AnnouncementComment\",\n        back_populates=\"announcement\",\n        cascade=\"all, delete-orphan\",",
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "AnnouncementComment",
+        "kind": 6,
+        "importPath": "models",
+        "description": "models",
+        "peekOfCode": "class AnnouncementComment(TemplateAccessMixin, db.Model):\n    __tablename__ = \"announcement_comments\"\n    id = db.Column(db.Integer, primary_key=True)\n    announcement_id = db.Column(\n        db.Integer,\n        db.ForeignKey(\"announcements.id\", ondelete=\"CASCADE\"),\n    )\n    user_name = db.Column(db.Unicode(150))\n    comment = db.Column(db.UnicodeText, nullable=False)\n    created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)",
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "Job",
+        "kind": 6,
+        "importPath": "models",
+        "description": "models",
+        "peekOfCode": "class Job(TemplateAccessMixin, db.Model):\n    __tablename__ = \"jobs\"\n    id = db.Column(db.Integer, primary_key=True)\n    title = db.Column(db.Unicode(200), nullable=False)\n    description = db.Column(db.UnicodeText, nullable=False)\n    department = db.Column(db.Unicode(100), nullable=False)\n    required_skills = db.Column(db.UnicodeText, nullable=False)\n    experience_level = db.Column(db.Unicode(50), default=\"Mid-Level\")\n    salary_range = db.Column(db.Unicode(100))\n    location = db.Column(db.Unicode(200))",
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "Applicant",
+        "kind": 6,
+        "importPath": "models",
+        "description": "models",
+        "peekOfCode": "class Applicant(TemplateAccessMixin, db.Model):\n    __tablename__ = \"applicants\"\n    id = db.Column(db.Integer, primary_key=True)\n    full_name = db.Column(db.Unicode(200), nullable=False)\n    email = db.Column(db.Unicode(120), nullable=False, unique=True, index=True)\n    phone = db.Column(db.Unicode(20), nullable=False)\n    cv_filename = db.Column(db.Unicode(255), nullable=False)\n    cv_text = db.Column(db.UnicodeText)\n    created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)\n    applications = db.relationship(",
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "JobApplication",
+        "kind": 6,
+        "importPath": "models",
+        "description": "models",
+        "peekOfCode": "class JobApplication(TemplateAccessMixin, db.Model):\n    __tablename__ = \"job_applications\"\n    id = db.Column(db.Integer, primary_key=True)\n    job_id = db.Column(db.Integer, db.ForeignKey(\"jobs.id\", ondelete=\"CASCADE\"), nullable=False)\n    applicant_id = db.Column(db.Integer, db.ForeignKey(\"applicants.id\", ondelete=\"CASCADE\"), nullable=False)\n    status = db.Column(db.Unicode(50), default=\"Submitted\")\n    matching_score = db.Column(db.Float, default=0.0)\n    ai_feedback = db.Column(db.UnicodeText)\n    extracted_keywords = db.Column(db.UnicodeText)\n    applied_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)",
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "db",
+        "kind": 5,
+        "importPath": "models",
+        "description": "models",
+        "peekOfCode": "db = SQLAlchemy()\nclass TemplateAccessMixin:\n    def __getitem__(self, key):\n        value = getattr(self, key)\n        if hasattr(value, \"isoformat\"):\n            return value.isoformat()\n        return value\nclass Settings(TemplateAccessMixin, db.Model):\n    __tablename__ = \"settings\"\n    id = db.Column(db.Integer, primary_key=True, default=1)",
+        "detail": "models",
+        "documentation": {}
+    },
+    {
+        "label": "setup_admin_routes",
+        "kind": 2,
+        "importPath": "routes_admin",
+        "description": "routes_admin",
+        "peekOfCode": "def setup_admin_routes(app, db, Employee, Attendance, Settings, LeaveRequest, PayrollHistory, Announcement, AnnouncementComment, UPLOAD_FOLDER, Job=None, JobApplication=None):\n    @app.route('/dashboard')\n    def dashboard():\n        if session.get('role') != 'Admin': return redirect(url_for('auth.login'))\n        today = date.today()\n        total = Employee.query.filter(Employee.username != 'admin').count()\n        present = db.session.query(Attendance).join(Employee).filter(Attendance.date == today, Employee.username != 'admin').count()\n        absent = max(total - present, 0)\n        html_content = render_template('dashboard.html', total=total, present=present, absent=absent, today=today.isoformat())\n        current_user = db.session.get(Employee, session.get('user_id'))",
+        "detail": "routes_admin",
+        "documentation": {}
+    },
+    {
+        "label": "login",
+        "kind": 2,
+        "importPath": "routes_auth",
+        "description": "routes_auth",
+        "peekOfCode": "def login():\n    from models import Employee\n    error_html = \"\"\n    if request.method == \"POST\":\n        username = request.form.get(\"username\")\n        password = request.form.get(\"password\")\n        user = Employee.query.filter_by(\n            username=username, password=password\n        ).first()\n        if user:",
+        "detail": "routes_auth",
+        "documentation": {}
+    },
+    {
+        "label": "forgot_password",
+        "kind": 2,
+        "importPath": "routes_auth",
+        "description": "routes_auth",
+        "peekOfCode": "def forgot_password():\n    from models import Employee\n    if request.method == \"POST\":\n        username = request.form.get(\"username\")\n        user = Employee.query.filter_by(username=username).first()\n        if user:\n            RESET_REQUESTS.add(username)\n            return f'<script>alert(\"✅ تم إرسال طلب للإدارة\"); window.location.href=\"{url_for(\"auth.login\")}\";</script>'\n        else:\n            return '<script>alert(\"❌ حساب غير مسجل!\"); window.history.back();</script>'",
+        "detail": "routes_auth",
+        "documentation": {}
+    },
+    {
+        "label": "logout",
+        "kind": 2,
+        "importPath": "routes_auth",
+        "description": "routes_auth",
+        "peekOfCode": "def logout():\n    session.clear()\n    return redirect(url_for(\"auth.login\"))",
+        "detail": "routes_auth",
+        "documentation": {}
+    },
+    {
+        "label": "auth_bp",
+        "kind": 5,
+        "importPath": "routes_auth",
+        "description": "routes_auth",
+        "peekOfCode": "auth_bp = Blueprint(\"auth\", __name__)\n# نترك المجموعة هنا لتسجيل طلبات إعادة التعيين\nRESET_REQUESTS = set()\n# 2. مسار تسجيل الدخول\n@auth_bp.route(\"/\", methods=[\"GET\", \"POST\"])\ndef login():\n    from models import Employee\n    error_html = \"\"\n    if request.method == \"POST\":\n        username = request.form.get(\"username\")",
+        "detail": "routes_auth",
+        "documentation": {}
+    },
+    {
+        "label": "RESET_REQUESTS",
+        "kind": 5,
+        "importPath": "routes_auth",
+        "description": "routes_auth",
+        "peekOfCode": "RESET_REQUESTS = set()\n# 2. مسار تسجيل الدخول\n@auth_bp.route(\"/\", methods=[\"GET\", \"POST\"])\ndef login():\n    from models import Employee\n    error_html = \"\"\n    if request.method == \"POST\":\n        username = request.form.get(\"username\")\n        password = request.form.get(\"password\")\n        user = Employee.query.filter_by(",
+        "detail": "routes_auth",
+        "documentation": {}
+    },
+    {
+        "label": "list_jobs",
+        "kind": 2,
+        "importPath": "routes_careers",
+        "description": "routes_careers",
+        "peekOfCode": "def list_jobs():\n    # بنجيب الوظائف اللي الـ status بتاعتها \"Open\"\n    open_jobs = Job.query.filter_by(status=\"Open\").order_by(Job.created_at.desc()).all()\n    return render_template('careers.html', jobs=open_jobs)\n# -------------------------------------------------------------\n# 2. راوت استقبال طلب التقديم على وظيفة معينة\n# -------------------------------------------------------------\n@careers_bp.route('/apply/<int:job_id>', methods=['POST'])\ndef apply_job(job_id):\n    if request.method == 'POST':",
+        "detail": "routes_careers",
+        "documentation": {}
+    },
+    {
+        "label": "apply_job",
+        "kind": 2,
+        "importPath": "routes_careers",
+        "description": "routes_careers",
+        "peekOfCode": "def apply_job(job_id):\n    if request.method == 'POST':\n        # أخذ البيانات من الـ Form بالـ names المحددة في الـ HTML\n        full_name = request.form.get('full_name')\n        email = request.form.get('email')\n        phone = request.form.get('phone')\n        cv_file = request.files.get('cv_file')\n        # التأكد من إدخال البيانات الأساسية ورفع الملف\n        if not full_name or not email or not phone or not cv_file or cv_file.filename == '':\n            flash('برجاء ملء جميع الحقول ورفع السيرة الذاتية (CV).', 'danger')",
+        "detail": "routes_careers",
+        "documentation": {}
+    },
+    {
+        "label": "careers_bp",
+        "kind": 5,
+        "importPath": "routes_careers",
+        "description": "routes_careers",
+        "peekOfCode": "careers_bp = Blueprint('careers', __name__)\n# -------------------------------------------------------------\n# 1. راوت عرض كل الوظائف المتاحة (المفتوحة فقط)\n# -------------------------------------------------------------\n@careers_bp.route('/careers', methods=['GET'])\ndef list_jobs():\n    # بنجيب الوظائف اللي الـ status بتاعتها \"Open\"\n    open_jobs = Job.query.filter_by(status=\"Open\").order_by(Job.created_at.desc()).all()\n    return render_template('careers.html', jobs=open_jobs)\n# -------------------------------------------------------------",
+        "detail": "routes_careers",
+        "documentation": {}
+    },
+    {
+        "label": "setup_employee_routes",
+        "kind": 2,
+        "importPath": "routes_employee",
+        "description": "routes_employee",
+        "peekOfCode": "def setup_employee_routes(app, db, Employee, Attendance, Settings, LeaveRequest, PayrollHistory, Announcement, AnnouncementComment, UPLOAD_FOLDER):\n    @app.route('/emp_dashboard')\n    def employee_dashboard():\n        if not session.get('logged_in'): return redirect(url_for('login'))\n        user, today = db.session.get(Employee, session.get('user_id')), datetime.now().date()\n        att = Attendance.query.filter_by(user_id=user.id, date=today).first()\n        msg = f'<div style=\"background:#d4edda; color:#155724; padding:15px; border-radius:10px; margin-bottom:10px; text-align:center; font-weight:bold;\">✅ {request.args.get(\"msg\")}</div>' if request.args.get('msg') else \"\"\n        loc_script = \"navigator.geolocation.getCurrentPosition(p=>{document.getElementById('lat').value=p.coords.latitude; document.getElementById('lng').value=p.coords.longitude;});\"\n        if not att:\n            btn = f'<form action=\"/check_in_python\" method=\"POST\"><input type=\"hidden\" name=\"lat\" id=\"lat\"><input type=\"hidden\" name=\"lng\" id=\"lng\"><button type=\"submit\" onmouseover=\"{loc_script}\" style=\"width:100%; padding:20px; background:#007bff; color:white; border:none; border-radius:12px; font-size:18px; font-weight:bold; cursor:pointer;\">📷 تسجيل الحضور (GPS + كاميرا)</button></form>'",
+        "detail": "routes_employee",
+        "documentation": {}
+    },
+    {
+        "label": "haversine",
+        "kind": 2,
+        "importPath": "utils",
+        "description": "utils",
+        "peekOfCode": "def haversine(lat1, lon1, lat2, lon2):\n    lon1, lat1, lon2, lat2 = map(math.radians, [lon1, lat1, lon2, lat2])\n    dlon = lon2 - lon1\n    dlat = lat2 - lat1\n    a = math.sin(dlat / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon / 2) ** 2\n    c = 2 * math.asin(math.sqrt(a))\n    return c * 6371000\ndef get_face_encoding(image_path):\n    if face_recognition is None:\n        return None",
+        "detail": "utils",
+        "documentation": {}
+    },
+    {
+        "label": "get_face_encoding",
+        "kind": 2,
+        "importPath": "utils",
+        "description": "utils",
+        "peekOfCode": "def get_face_encoding(image_path):\n    if face_recognition is None:\n        return None\n    try:\n        image = face_recognition.load_image_file(image_path)\n        encodings = face_recognition.face_encodings(image)\n        return encodings[0] if len(encodings) > 0 else None\n    except Exception:\n        return None\ndef month_range(today=None):",
+        "detail": "utils",
+        "documentation": {}
+    },
+    {
+        "label": "month_range",
+        "kind": 2,
+        "importPath": "utils",
+        "description": "utils",
+        "peekOfCode": "def month_range(today=None):\n    today = today or date.today()\n    start = date(today.year, today.month, 1)\n    if today.month == 12:\n        end = date(today.year + 1, 1, 1)\n    else:\n        end = date(today.year, today.month + 1, 1)\n    return start, end",
+        "detail": "utils",
+        "documentation": {}
+    }
+]

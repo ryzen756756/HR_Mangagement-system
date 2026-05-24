@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إضافة موظف جديد - HR Pro</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary-color: #4361ee; --bg-color: #f8f9fd; }
+        body { background-color: var(--bg-color); font-family: 'Cairo', sans-serif; }
+        .main-content { padding: 40px; }
+        .card-custom { background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.02); border: none; padding: 40px; }
+        .form-control, .form-select { border-radius: 12px; padding: 12px; border: 1px solid #e2e8f0; font-weight: 600; }
+        .btn-primary { background: var(--primary-color); border: none; border-radius: 12px; padding: 12px 30px; font-weight: 700; transition: all 0.3s; }
+        .photo-upload { border: 2px dashed #cbd5e1; border-radius: 15px; padding: 25px; text-align: center; cursor: pointer; transition: all 0.3s; }
+        .photo-upload:hover { border-color: var(--primary-color); background: #f1f5f9; }
+    </style>
+</head>
+<body>
+
+    <div class="main-content container">
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <h2 class="fw-bold mb-1">👤 إضافة موظف جديد</h2>
+                <p class="text-muted">أدخل بيانات الموظف وقم برفع صورته لتعريف بصمة الوجه</p>
+            </div>
+            <a href="/employees" class="btn btn-outline-secondary rounded-pill px-4">العودة للقائمة</a>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="card card-custom shadow-sm">
+                    <form method="POST" enctype="multipart/form-data">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small">الاسم الكامل</label>
+                                <input type="text" name="name" class="form-control" placeholder="الاسم بالكامل" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small">اسم المستخدم</label>
+                                <input type="text" name="username" class="form-control" placeholder="اسم المستخدم" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small">كلمة المرور</label>
+                                <input type="password" name="password" class="form-control" placeholder="كلمة المرور" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small">سعر ساعة العمل</label>
+                                <input type="number" step="0.5" name="hourly_rate" class="form-control" placeholder="مثال: 50" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small">القسم</label>
+                                <select name="dept" class="form-select" required>
+                                    <option value="" disabled selected>اختر القسم...</option>
+                                    <option value="IT">IT</option>
+                                    <option value="HR">HR</option>
+                                    <option value="المبيعات">المبيعات</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small">الصلاحية</label>
+                                <select name="role" class="form-select" required>
+                                    <option value="" disabled selected>اختر الصلاحية...</option>
+                                    <option value="Employee">Employee</option>
+                                    <option value="Admin">Admin</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold small">صورة الموظف للبصمة</label>
+                                <div class="photo-upload" onclick="document.getElementById('photo-input').click()">
+                                    <i class="fa-solid fa-camera fa-2x text-muted mb-2"></i>
+                                    <p class="mb-0 text-muted small">اضغط لرفع صورة واضحة للوجه</p>
+                                    <input type="file" name="photo" id="photo-input" class="d-none" accept="image/*" required onchange="previewImage(this)">
+                                </div>
+                                <div id="preview-container" class="mt-3 text-center d-none">
+                                    <img id="image-preview" src="#" alt="preview" class="rounded-3 shadow-sm" style="max-width: 150px;">
+                                </div>
+                            </div>
+                            
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn btn-primary w-100 py-3 fw-bold">حفظ بيانات الموظف</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('image-preview').src = e.target.result;
+                    document.getElementById('preview-container').classList.remove('d-none');
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+</body>
+</html>

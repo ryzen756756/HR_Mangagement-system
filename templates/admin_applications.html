@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الطلبات - HR Pro</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --success-color: #06a77d;
+            --warning-color: #ff9800;
+            --danger-color: #f44336;
+            --bg-color: #f8f9fd;
+        }
+        * { font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--bg-color); }
+
+        .sidebar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            min-height: 100vh;
+            padding: 20px 0;
+            position: fixed;
+            right: 0;
+            width: 240px;
+        }
+        .sidebar .nav-link {
+            color: #666;
+            padding: 12px 20px;
+            margin-bottom: 5px;
+            border-right: 3px solid transparent;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background: #f0f2f5;
+            color: var(--primary-color);
+            border-right-color: var(--primary-color);
+        }
+        .main-content { margin-right: 240px; padding: 30px; }
+        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .page-header h2 { font-weight: 700; color: #333; }
+
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .filter-section .form-select,
+        .filter-section .form-control {
+            border-radius: 10px;
+            border: 2px solid #f0f2f5;
+            padding: 10px;
+        }
+
+        .application-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-right: 5px solid var(--primary-color);
+            transition: all 0.3s;
+        }
+        .application-card:hover { box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+
+        .applicant-name { font-size: 1.1rem; font-weight: 700; color: #333; }
+        .applicant-contact { font-size: 0.9rem; color: #666; }
+        .applicant-contact a { color: var(--primary-color); text-decoration: none; }
+
+        .matching-score {
+            display: inline-block;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .score-low { background: linear-gradient(135deg, #f44336 0%, #e53935 100%); }
+        .score-medium { background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%); }
+        .score-high { background: linear-gradient(135deg, #06a77d 0%, #048a5f 100%); }
+
+        .status-badge { display: inline-block; padding: 6px 12px; border-radius: 15px; font-size: 0.85rem; font-weight: 600; }
+        .status-submitted { background: #e3f2fd; color: #1976d2; }
+        .status-underreview { background: #fff3e0; color: #f57c00; }
+        .status-shortlisted { background: #f3e5f5; color: #7b1fa2; }
+        .status-rejected { background: #ffebee; color: #c62828; }
+        .status-accepted { background: #e8f5e9; color: #2e7d32; }
+        .status-onboarded { background: #e0f2f1; color: #00695c; }
+
+        .keyword-tag {
+            display: inline-block;
+            background: #f0f2f5;
+            color: #333;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            margin-left: 5px;
+            margin-bottom: 5px;
+        }
+        .ai-feedback {
+            background: #f0f2f5;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-right: 3px solid var(--primary-color);
+        }
+        .btn-action {
+            padding: 8px 15px;
+            font-size: 0.85rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-view { background: var(--primary-color); color: white; }
+        .btn-view:hover { background: var(--secondary-color); color: white; }
+        .btn-accept { background: var(--success-color); color: white; }
+        .btn-accept:hover { background: #048a5f; color: white; }
+        .btn-reject { background: var(--danger-color); color: white; }
+        .btn-reject:hover { background: #d32f2f; color: white; }
+        .btn-onboard { background: #9c27b0; color: white; }
+        .btn-onboard:hover { background: #7b1fa2; color: white; }
+        .btn-cv { background: #607d8b; color: white; }
+        .btn-cv:hover { background: #455a64; color: white; }
+
+        .empty-state { text-align: center; padding: 60px 20px; color: #999; }
+        .empty-state i { font-size: 3rem; margin-bottom: 20px; opacity: 0.5; display: block; }
+        .modal-header { background: var(--primary-color); color: white; border: none; }
+        .modal-header .btn-close { filter: brightness(0) invert(1); }
+    </style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="px-3 mb-4">
+        <h5 class="fw-bold" style="color: var(--primary-color);"><i class="fa-solid fa-bolt"></i> HR Pro</h5>
+    </div>
+    <nav class="nav flex-column">
+        <a class="nav-link" href="/dashboard"><i class="fa-solid fa-chart-line me-2"></i> لوحة التحكم</a>
+        <a class="nav-link" href="/employees"><i class="fa-solid fa-users me-2"></i> الموظفون</a>
+        <a class="nav-link" href="/admin/jobs"><i class="fa-solid fa-briefcase me-2"></i> الوظائف</a>
+        <a class="nav-link active" href="/admin/applications"><i class="fa-solid fa-file-lines me-2"></i> الطلبات</a>
+        <a class="nav-link" href="/admin/attendance_logs"><i class="fa-solid fa-clock me-2"></i> الحضور</a>
+        <a class="nav-link" href="/admin/leaves"><i class="fa-solid fa-calendar-xmark me-2"></i> الإجازات</a>
+        <a class="nav-link" href="/admin/payroll"><i class="fa-solid fa-money-bill me-2"></i> الرواتب</a>
+        <hr>
+        <a class="nav-link text-danger" href="/logout"><i class="fa-solid fa-sign-out-alt me-2"></i> تسجيل الخروج</a>
+    </nav>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+    <div class="page-header">
+        <div>
+            <h2><i class="fa-solid fa-file-lines"></i> إدارة الطلبات</h2>
+            <p class="text-muted">مراجعة وإدارة طلبات التوظيف</p>
+        </div>
+    </div>
+
+    <!-- Alert -->
+    <div id="alertMsg" class="alert mb-3" style="display:none; border-radius:10px;"></div>
+
+    <!-- Filters -->
+    <div class="filter-section">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label fw-bold small">بحث بالاسم</label>
+                <input type="text" class="form-control" id="searchInput" placeholder="اكتب اسم المتقدم..." oninput="filterApplications()">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-bold small">فلتر بالوظيفة</label>
+                <select class="form-select" id="jobFilter" onchange="filterApplications()">
+                    <option value="">كل الوظائف</option>
+                    {% for job in jobs %}
+                    <option value="{{ job.id }}">{{ job.title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-bold small">فلتر بالحالة</label>
+                <select class="form-select" id="statusFilter" onchange="filterApplications()">
+                    <option value="">كل الحالات</option>
+                    <option value="Submitted">Submitted - مقدم</option>
+                    <option value="Under Review">Under Review - قيد المراجعة</option>
+                    <option value="Shortlisted">Shortlisted - مختار</option>
+                    <option value="Accepted">Accepted - مقبول</option>
+                    <option value="Rejected">Rejected - مرفوض</option>
+                    <option value="Onboarded">Onboarded - تم التعيين</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Applications List -->
+    <div id="applicationsContainer">
+        {% if applications %}
+            {% for app in applications %}
+            <div class="application-card"
+                 id="app-{{ app.id }}"
+                 data-job="{{ app.job_id }}"
+                 data-status="{{ app.status }}"
+                 data-name="{{ app.applicant.full_name|lower }}">
+
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <div class="applicant-name">{{ app.applicant.full_name }}</div>
+                        <div class="applicant-contact mt-1">
+                            <a href="mailto:{{ app.applicant.email }}">
+                                <i class="fa-solid fa-envelope"></i> {{ app.applicant.email }}
+                            </a>
+                            &nbsp;|&nbsp;
+                            <a href="tel:{{ app.applicant.phone }}">
+                                <i class="fa-solid fa-phone"></i> {{ app.applicant.phone }}
+                            </a>
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <span class="matching-score {% if app.matching_score < 40 %}score-low{% elif app.matching_score < 70 %}score-medium{% else %}score-high{% endif %}">
+                            {{ app.matching_score|int }}% توافق
+                        </span>
+                    </div>
+                </div>
+
+                <div class="mb-2">
+                    <strong>الوظيفة:</strong> {{ app.job.title }}<br>
+                    <strong>تاريخ التقديم:</strong> {{ app.applied_at.strftime('%Y-%m-%d %H:%M') }}<br>
+                    <span class="status-badge status-{{ app.status.lower().replace(' ', '') }}">
+                        {{ app.status }}
+                    </span>
+                </div>
+
+                {% if app.extracted_keywords %}
+                <div class="mb-2">
+                    <strong>الكلمات المفتاحية:</strong><br>
+                    {% set keywords = app.extracted_keywords %}
+                    {% if keywords.startswith('[') %}
+                        {% for kw in keywords[1:-1].replace('"','').split(',') %}
+                            <span class="keyword-tag">{{ kw.strip() }}</span>
+                        {% endfor %}
+                    {% else %}
+                        {% for kw in keywords.split(',') %}
+                            <span class="keyword-tag">{{ kw.strip() }}</span>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                {% if app.ai_feedback %}
+                <div class="ai-feedback">
+                    <strong><i class="fa-solid fa-robot"></i> تقييم الذكاء الاصطناعي:</strong><br>
+                    {{ app.ai_feedback }}
+                </div>
+                {% endif %}
+
+                <div class="d-flex gap-2 flex-wrap mt-3">
+                    <a href="/admin/applications/cv/{{ app.id }}" class="btn-action btn-cv">
+                        <i class="fa-solid fa-download"></i> CV
+                    </a>
+
+                    {% if app.status not in ['Rejected', 'Accepted', 'Onboarded'] %}
+                        <button class="btn-action btn-accept" onclick="updateStatus({{ app.id }}, 'Accepted')">
+                            <i class="fa-solid fa-check"></i> قبول
+                        </button>
+                        <button class="btn-action btn-reject" onclick="updateStatus({{ app.id }}, 'Rejected')">
+                            <i class="fa-solid fa-times"></i> رفض
+                        </button>
+                        <button class="btn-action btn-view" onclick="updateStatus({{ app.id }}, 'Under Review')">
+                            <i class="fa-solid fa-eye"></i> قيد المراجعة
+                        </button>
+                        <button class="btn-action btn-view" style="background:#7b1fa2;" onclick="updateStatus({{ app.id }}, 'Shortlisted')">
+                            <i class="fa-solid fa-star"></i> اختيار
+                        </button>
+                    {% endif %}
+
+                    {% if app.status == 'Accepted' %}
+                        <button class="btn-action btn-onboard" onclick="onboardApplicant({{ app.id }})">
+                            <i class="fa-solid fa-user-plus"></i> تعيين كموظف
+                        </button>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <i class="fa-solid fa-inbox"></i>
+                <h4>لا توجد طلبات</h4>
+                <p>لم يتم استقبال أي طلبات حتى الآن</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function showAlert(msg, type) {
+        const el = document.getElementById('alertMsg');
+        el.className = 'alert alert-' + type;
+        el.textContent = msg;
+        el.style.display = 'block';
+        setTimeout(() => { el.style.display = 'none'; }, 4000);
+    }
+
+    function filterApplications() {
+        const search = document.getElementById('searchInput').value.toLowerCase();
+        const job = document.getElementById('jobFilter').value;
+        const status = document.getElementById('statusFilter').value;
+
+        document.querySelectorAll('.application-card').forEach(card => {
+            const nameMatch = !search || card.dataset.name.includes(search);
+            const jobMatch = !job || card.dataset.job === job;
+            const statusMatch = !status || card.dataset.status === status;
+            card.style.display = (nameMatch && jobMatch && statusMatch) ? 'block' : 'none';
+        });
+    }
+
+    function updateStatus(appId, status) {
+        const msgs = {
+            'Accepted': 'قبول هذا الطلب',
+            'Rejected': 'رفض هذا الطلب',
+            'Under Review': 'وضع الطلب قيد المراجعة',
+            'Shortlisted': 'اختيار هذا الطلب'
+        };
+        if (!confirm('هل تريد ' + (msgs[status] || status) + '؟')) return;
+
+        const formData = new FormData();
+        formData.append('status', status);
+
+        fetch('/admin/applications/update/' + appId, { method: 'POST', body: formData })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                showAlert(data.message, 'success');
+                setTimeout(() => location.reload(), 1000);
+            } else {
+                showAlert(data.message, 'danger');
+            }
+        })
+        .catch(() => showAlert('حدث خطأ في الاتصال', 'danger'));
+    }
+
+    function onboardApplicant(appId) {
+        if (!confirm('هل تريد تعيين هذا المتقدم كموظف جديد؟ سيتم إنشاء حساب له وإرسال بيانات الدخول.')) return;
+
+        fetch('/admin/applications/onboard/' + appId, { method: 'POST' })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                showAlert(data.message, 'success');
+                setTimeout(() => location.reload(), 2000);
+            } else {
+                showAlert(data.message, 'danger');
+            }
+        })
+        .catch(() => showAlert('حدث خطأ في الاتصال', 'danger'));
+    }
+</script>
+</body>
+</html>

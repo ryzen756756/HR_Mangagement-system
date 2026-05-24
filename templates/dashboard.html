@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - Hesabatak HR Pro</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --bg-color: #f8f9fd;
+            --sidebar-color: #ffffff;
+            --text-main: #2b2d42;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Cairo', sans-serif;
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        .sidebar {
+            height: 100vh;
+            background-color: var(--sidebar-color);
+            box-shadow: 4px 0 10px rgba(0,0,0,0.03);
+            position: fixed;
+            right: 0;
+            width: 260px;
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+            .sidebar h4 {
+                color: var(--primary-color);
+                font-weight: 700;
+                text-align: center;
+                margin-bottom: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .sidebar .nav-link {
+                color: #6c757d;
+                padding: 12px 15px;
+                border-radius: 10px;
+                margin-bottom: 8px;
+                transition: all 0.3s;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+                .sidebar .nav-link:hover, .sidebar .nav-link.active {
+                    background-color: var(--primary-color);
+                    color: white !important;
+                    transform: translateX(-5px);
+                }
+
+        .main-content {
+            margin-right: 260px;
+            padding: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+            border: none;
+            transition: transform 0.3s;
+        }
+
+            .stat-card:hover {
+                transform: translateY(-5px);
+            }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        #chat-widget {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            display: none;
+            flex-direction: column;
+            z-index: 2000;
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+
+        #chat-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 15px;
+            font-size: 14px;
+        }
+
+        .bot {
+            background: #f0f2f5;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+
+        .user {
+            background: var(--primary-color);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+
+        #chat-input-container {
+            padding: 15px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+
+        #chat-toggle {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 30px;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.4);
+            z-index: 2001;
+            transition: all 0.3s;
+        }
+
+            #chat-toggle:hover {
+                transform: scale(1.1);
+            }
+
+        .sidebar-divider {
+            border-top: 1px solid #f0f2f5;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h4><i class="fa-solid fa-bolt"></i> HR Management</h4>
+        <nav class="nav flex-column">
+            <a href="/dashboard" class="nav-link active"><i class="fa-solid fa-chart-pie"></i> الرئيسية</a>
+            <a href="/employees" class="nav-link"><i class="fa-solid fa-user-group"></i> الموظفين</a>
+            <a href="/admin/attendance_logs" class="nav-link"><i class="fa-solid fa-calendar-check"></i> الحضور</a>
+            <a href="/admin/payroll" class="nav-link"><i class="fa-solid fa-money-bill-wave"></i> الرواتب</a>
+            <a href="/admin/leaves" class="nav-link"><i class="fa-solid fa-clock-rotate-left"></i> الإجازات</a>
+            <a href="/set_zone" class="nav-link"><i class="fa-solid fa-location-crosshairs"></i> النطاق الجغرافي</a>
+            <a href="/company_feed" class="nav-link"><i class="fa-solid fa-rss"></i> الأخبار</a>
+            <a href="/admin/announcements" class="nav-link"><i class="fa-solid fa-bullhorn"></i> الإعلانات</a>
+
+            <div class="sidebar-divider"></div>
+
+            <!-- قسم التوظيف -->
+            <a href="/admin/jobs" class="nav-link"><i class="fa-solid fa-briefcase"></i> الوظائف</a>
+            <a href="/admin/applications" class="nav-link"><i class="fa-solid fa-file-lines"></i> التقديمات</a>
+           
+
+            <div class="sidebar-divider"></div>
+
+            <a href="/logout" class="nav-link text-danger"><i class="fa-solid fa-sign-out-alt"></i> خروج</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <h2 class="fw-bold mb-1">لوحة التحكم</h2>
+                <p class="text-muted">أهلاً بك مجدداً، {{ admin_name }}</p>
+            </div>
+            <div class="bg-white p-2 rounded-circle shadow-sm">
+                <img src="https://ui-avatars.com/api/?name={{ admin_name }}&background=4361ee&color=fff" class="rounded-circle" width="45" alt="profile">
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="stat-icon bg-primary bg-opacity-10 text-primary">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <h6 class="text-muted fw-bold">إجمالي الموظفين</h6>
+                    <h2 class="fw-bold mb-0">{{ total }}</h2>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="stat-icon bg-success bg-opacity-10 text-success">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <h6 class="text-muted fw-bold">حضور اليوم</h6>
+                    <h2 class="fw-bold mb-0">{{ present }}</h2>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="stat-icon bg-danger bg-opacity-10 text-danger">
+                        <i class="fa-solid fa-user-xmark"></i>
+                    </div>
+                    <h6 class="text-muted fw-bold">الغياب</h6>
+                    <h2 class="fw-bold mb-0">{{ absent }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 p-4 mb-4" style="background: linear-gradient(135deg, #4361ee 0%, #3f37c9 100%); color: white;">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h4 class="fw-bold mb-2">نظام البصمة الذكي مفعل</h4>
+                    <p class="mb-0 opacity-75">يتم تتبع الحضور عبر الموقع الجغرافي والتعرف على الوجه لضمان أعلى مستويات الدقة.</p>
+                </div>
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                    <a href="/set_zone" class="btn btn-light rounded-pill px-4 fw-bold">إعدادات المنطقة</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chat Interface -->
+    <div id="chat-toggle" onclick="toggleChat()"><i class="fa-solid fa-comment-dots"></i></div>
+    <div id="chat-widget">
+        <div id="chat-header">
+            <span class="fw-bold"><i class="fa-solid fa-robot me-2"></i> المساعد الذكي HR AI</span>
+            <i class="fa-solid fa-times cursor-pointer" onclick="toggleChat()"></i>
+        </div>
+        <div id="chat-messages">
+            <div class="message bot">أهلاً بك! أنا مساعدك الذكي، كيف يمكنني مساعدتك في بيانات الموظفين اليوم؟</div>
+        </div>
+        <div id="chat-input-container">
+            <input type="text" id="chat-input" class="form-control border-0 bg-light" placeholder="اسأل عن أي موظف أو راتب...">
+            <button class="btn btn-primary" onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script>
+        function toggleChat() {
+            const widget = document.getElementById('chat-widget');
+            widget.style.display = widget.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const query = input.value.trim();
+            if (!query) return;
+
+            const messages = document.getElementById('chat-messages');
+            messages.innerHTML += `<div class="message user">${query}</div>`;
+            input.value = '';
+            messages.scrollTop = messages.scrollHeight;
+
+            try {
+                const response = await fetch('/ai_chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query: query })
+                });
+                const data = await response.json();
+                messages.innerHTML += `<div class="message bot">${data.answer}</div>`;
+                messages.scrollTop = messages.scrollHeight;
+            } catch (e) {
+                messages.innerHTML += `<div class="message bot text-danger">حدث خطأ في الاتصال.</div>`;
+            }
+        }
+
+        document.getElementById('chat-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+</body>
+</html>

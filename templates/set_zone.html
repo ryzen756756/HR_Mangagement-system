@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إعدادات النطاق الجغرافي - HR Pro</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary-color: #4361ee; --bg-color: #f8f9fd; }
+        body { background-color: var(--bg-color); font-family: 'Cairo', sans-serif; }
+        .main-content { padding: 40px; }
+        .card-custom { background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.02); border: none; overflow: hidden; }
+        #map { height: 400px; width: 100%; border-bottom: 1px solid #eee; }
+        .form-control { border-radius: 12px; padding: 12px; border: 1px solid #e2e8f0; font-weight: 600; background-color: #f8f9fa; }
+        .btn-primary { background: var(--primary-color); border: none; border-radius: 12px; padding: 12px 30px; font-weight: 700; transition: all 0.3s; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(67, 97, 238, 0.2); }
+    </style>
+</head>
+<body>
+
+    <div class="main-content container">
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <h2 class="fw-bold mb-1">📍 إعدادات النطاق الجغرافي</h2>
+                <p class="text-muted">حدد موقع الشركة على الخريطة ونطاق السماح بالبصمة</p>
+            </div>
+            <a href="/dashboard" class="btn btn-outline-secondary rounded-pill px-4">العودة للرئيسية</a>
+        </div>
+
+        <div class="card card-custom shadow-sm">
+            <div id="map"></div>
+            <div class="p-4 p-md-5">
+                <form action="/set_zone" method="POST">
+                    <div class="row g-4">
+                        <div class="col-md-5">
+                            <label class="form-label fw-bold small">خط العرض (Latitude)</label>
+                            <input type="text" name="lat" id="lat" class="form-control" readonly required>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label fw-bold small">خط الطول (Longitude)</label>
+                            <input type="text" name="lng" id="lng" class="form-control" readonly required>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label fw-bold small">النطاق (متر)</label>
+                            <input type="number" name="radius" class="form-control" value="{{ zone.radius if zone else 100 }}" required>
+                        </div>
+                        
+                        <div class="col-12 mt-4">
+                            <div class="alert alert-info border-0 rounded-4 py-3 small">
+                                <i class="fa-solid fa-circle-info me-2"></i> اضغط على أي مكان في الخريطة لتغيير موقع مقر الشركة.
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary w-100 py-3">
+                                <i class="fa-solid fa-floppy-disk me-2"></i> حفظ الموقع والنطاق
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        var savedLat = {{ zone['lat'] if zone and zone['lat'] else 30.0444 }};
+        var savedLng = {{ zone['lng'] if zone and zone['lng'] else 31.2357 }};
+        var savedRadius = {{ zone['radius'] if zone and zone['radius'] else 100 }};
+
+        var map = L.map('map').setView([savedLat, savedLng], 15);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+
+        var marker = L.marker([savedLat, savedLng]).addTo(map);
+        var circle = L.circle([savedLat, savedLng], {
+            radius: savedRadius,
+            color: '#4361ee',
+            fillOpacity: 0.2
+        }).addTo(map);
+
+        document.getElementById('lat').value = savedLat;
+        document.getElementById('lng').value = savedLng;
+
+        map.on('click', function(e) {
+            var lat = e.latlng.lat;
+            var lng = e.latlng.lng;
+            document.getElementById('lat').value = lat.toFixed(7);
+            document.getElementById('lng').value = lng.toFixed(7);
+            marker.setLatLng(e.latlng);
+            circle.setLatLng(e.latlng);
+        });
+
+        setTimeout(function(){ map.invalidateSize(); }, 400);
+    </script>
+</body>
+</html>

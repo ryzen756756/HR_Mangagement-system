@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الرواتب - HR Pro</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary-color: #4361ee; --bg-color: #f8f9fd; }
+        body { background-color: var(--bg-color); font-family: 'Cairo', sans-serif; }
+        .main-content { padding: 40px; }
+        .card-custom { background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.02); border: none; padding: 30px; }
+        .table thead th { background: #f8f9fa; border: none; padding: 15px; font-weight: 700; }
+        .table tbody td { padding: 15px; vertical-align: middle; border-bottom: 1px solid #f1f5f9; }
+        .btn-success { background: #28a745; border: none; border-radius: 10px; font-weight: 600; }
+        .form-control { border-radius: 10px; border: 1px solid #e2e8f0; text-align: center; }
+        .net-salary { color: #28a745; font-weight: 700; font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+
+    <div class="main-content container">
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <h2 class="fw-bold mb-1">💰 رواتب شهر <span id="currentMonth"></span></h2>
+                <p class="text-muted">مراجعة ساعات العمل وإصدار كشوفات الرواتب</p>
+            </div>
+            <a href="/dashboard" class="btn btn-outline-secondary rounded-pill px-4">العودة للرئيسية</a>
+        </div>
+
+        <div class="card card-custom shadow-sm">
+            <div class="table-responsive">
+                <table class="table text-center align-middle">
+                    <thead>
+                        <tr>
+                            <th>الموظف</th>
+                            <th>سعر الساعة</th>
+                            <th>الساعات</th>
+                            <th>إجازات</th>
+                            <th>الأساسي</th>
+                            <th>حوافز (+)</th>
+                            <th>خصومات (-)</th>
+                            <th>الصافي</th>
+                            <th>إجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in salaries %}
+                        <tr>
+                            <td class="fw-bold">{{ s['name'] }}</td>
+                            <td>{{ s['hourly_rate'] }} ج</td>
+                            <td><span class="badge bg-info bg-opacity-10 text-info px-3 py-2 rounded-pill">{{ s['total_hours'] | round(2) }} س</span></td>
+                            <td>
+                                {% if s['approved_leaves'] > 0 %}
+                                <span class="badge bg-warning bg-opacity-10 text-warning px-3 py-2 rounded-pill">{{ s['approved_leaves'] }} يوم</span>
+                                {% else %}
+                                <span class="text-muted small">-</span>
+                                {% endif %}
+                            </td>
+                            <td class="base-salary fw-bold" data-base="{{ s['expected_salary'] }}">{{ s['expected_salary'] | round(2) }} ج</td>
+                            <td style="width: 110px;">
+                                <input type="number" class="form-control bonus-input form-control-sm" placeholder="0" min="0" oninput="calculateNet(this)">
+                            </td>
+                            <td style="width: 110px;">
+                                <input type="number" class="form-control deduction-input form-control-sm" placeholder="0" min="0" oninput="calculateNet(this)">
+                            </td>
+                            <td><span class="net-salary">{{ s['expected_salary'] | round(2) }} ج</span></td>
+                            <td>
+                                <button onclick="saveSalary('{{ s['id'] }}', '{{ s['total_hours'] }}', '{{ s['hourly_rate'] }}', this)" class="btn btn-success btn-sm px-3">إصدار</button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% if not salaries %}
+            <div class="text-center p-5 text-muted">لا توجد بيانات رواتب متاحة حالياً.</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        const months = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+        document.getElementById("currentMonth").innerText = months[new Date().getMonth()];
+
+        function calculateNet(element) {
+            let row = element.closest('tr');
+            let base = parseFloat(row.querySelector('.base-salary').getAttribute('data-base')) || 0;
+            let bonus = parseFloat(row.querySelector('.bonus-input').value) || 0;
+            let deduction = parseFloat(row.querySelector('.deduction-input').value) || 0;
+            let net = base + bonus - deduction;
+            if (net < 0) net = 0;
+            row.querySelector('.net-salary').innerText = net.toFixed(2) + " ج";
+        }
+
+        function saveSalary(empId, totalHours, hourlyRate, btn) {
+            let row = btn.closest('tr');
+            let basic = parseFloat(row.querySelector('.base-salary').getAttribute('data-base')) || 0;
+            let bonus = parseFloat(row.querySelector('.bonus-input').value) || 0;
+            let deduction = parseFloat(row.querySelector('.deduction-input').value) || 0;
+            let net = parseFloat(row.querySelector('.net-salary').innerText) || 0;
+
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span>';
+            btn.disabled = true;
+
+            fetch('/admin/save_salary', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    emp_id: empId,
+                    total_hours: totalHours,
+                    hourly_rate: hourlyRate,
+                    basic: basic,
+                    bonus: bonus,
+                    deduction: deduction,
+                    net: net
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === "success") {
+                    btn.innerHTML = "تم ✔️";
+                    btn.classList.replace('btn-success', 'btn-secondary');
+                    row.querySelector('.bonus-input').disabled = true;
+                    row.querySelector('.deduction-input').disabled = true;
+                } else {
+                    alert(data.message);
+                    btn.innerHTML = "إصدار";
+                    btn.disabled = false;
+                }
+            })
+            .catch(error => {
+                alert("حدث خطأ في الاتصال!");
+                btn.innerHTML = "إصدار";
+                btn.disabled = false;
+            });
+        }
+    </script>
+</body>
+</html>
