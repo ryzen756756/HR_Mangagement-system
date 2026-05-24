@@ -164,7 +164,7 @@ class Applicant(TemplateAccessMixin, db.Model):
     full_name = db.Column(db.Unicode(200), nullable=False)
     email = db.Column(db.Unicode(120), nullable=False, unique=True, index=True)
     phone = db.Column(db.Unicode(20), nullable=False)
-    city = db.Column(db.Unicode(100), default='غير محدد')  # 🚀 إضافة خانة المدينة هنا لإنهاء الخطأ
+    city = db.Column(db.Unicode(100), default='غير محدد')
     cv_filename = db.Column(db.Unicode(255), nullable=False)
     cv_text = db.Column(db.UnicodeText)
     created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)

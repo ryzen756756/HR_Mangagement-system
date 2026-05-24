@@ -1,30 +1,22 @@
 import os
+import json
 from flask import Blueprint, request, redirect, render_template, session, url_for, abort, jsonify, current_app, send_from_directory
-# 🚀 التعديل 1: ضفنا استيراد جدول الموظفين (Employee)
 from models import db, Job, JobApplication, Applicant, Employee
 
-# تعريف الـ Blueprint
 jobs_bp = Blueprint('jobs_bp', __name__)
 
-# 1. مسار الوظائف للعامة (Careers)
 @jobs_bp.route('/jobs', methods=['GET'])
 def list_jobs():
     jobs = Job.query.order_by(Job.created_at.desc()).all()
-    # إذا كان الطلب AJAX يتوقع JSON (مفيد لو الـ Frontend بيقرأ البيانات ديناميكياً)
     if request.headers.get('Accept') == 'application/json':
         jobs_data = [{"id": j.id, "title": j.title, "location": j.location, "status": j.status} for j in jobs]
         return jsonify({"status": "success", "jobs": jobs_data})
-        
     return render_template('jobs.html', jobs=jobs)
 
-# 2. مسار إضافة الوظائف وعرضها (Admin)
 @jobs_bp.route('/admin/jobs', methods=['GET', 'POST'])
 def admin_jobs():
-    if session.get('role') != 'Admin': 
-        return redirect(url_for('auth.login'))
-    
+    if session.get('role') != 'Admin': return redirect(url_for('auth.login'))
     if request.method == 'POST':
-        # التحقق مما إذا كان الطلب قادم كـ JSON (عن طريق Fetch/AJAX)
         if request.is_json:
             data = request.get_json()
             new_job = Job(
@@ -40,8 +32,6 @@ def admin_jobs():
             db.session.add(new_job)
             db.session.commit()
             return jsonify({"status": "success", "message": "تم إضافة الوظيفة بنجاح!"})
-            
-        # لو الطلب قادم من Form HTML عادية
         else:
             new_job = Job(
                 title=request.form.get('title'),
@@ -56,95 +46,244 @@ def admin_jobs():
             db.session.add(new_job)
             db.session.commit()
             return redirect('/admin/jobs')
-
+            
     all_jobs = Job.query.order_by(Job.created_at.desc()).all()
-    return render_template('admin_jobs.html', jobs=all_jobs)
+    job_statuses_dict = {j.id: j.status for j in all_jobs}
+    
+    html_content = render_template('admin_jobs.html', jobs=all_jobs)
+    
+    js_injection_jobs = f"""
+    <script>
+    const jobStatuses = {json.dumps(job_statuses_dict)};
+    document.addEventListener('DOMContentLoaded', function() {{
+        let actionButtons = document.querySelectorAll('.btn-action');
+        actionButtons.forEach(btn => {{
+            btn.style.display = 'inline-block';
+            btn.style.visibility = 'visible';
+            btn.style.opacity = '1';
+            if(btn.parentElement) {{ btn.parentElement.style.display = 'flex'; }}
+        }});
 
-# 3. مسار تغيير حالة الوظيفة
+        setInterval(() => {{
+            document.querySelectorAll('.alert, div[style*="background"], p, span').forEach(el => {{
+                let text = el.innerText || el.textContent;
+                if (el.children.length === 0 && (text.includes('بنجاح') || text.includes('تم إضافة') || text.includes('تم التعديل'))) {{
+                    let alertBox = el.closest('.alert') || el.closest('div[style*="background"]') || el;
+                    if (alertBox) {{
+                        alertBox.style.setProperty('background-color', '#d4edda', 'important');
+                        alertBox.style.setProperty('color', '#155724', 'important');
+                        alertBox.style.setProperty('border', '1px solid #c3e6cb', 'important');
+                        alertBox.style.setProperty('padding', '15px', 'important');
+                        alertBox.style.setProperty('border-radius', '5px', 'important');
+                    }}
+                }}
+            }});
+
+            document.querySelectorAll('.job-card').forEach(card => {{
+                let cardIdStr = card.getAttribute('id');
+                if(!cardIdStr || !cardIdStr.includes('job-')) return;
+                let jobId = cardIdStr.split('-')[1];
+                let realStatus = jobStatuses[jobId]; 
+
+                let badges = card.querySelectorAll('.status-badge, span, badge');
+                badges.forEach(badge => {{
+                    let bClass = badge.className || '';
+                    let bText = badge.innerText || badge.textContent;
+                    if (bClass.includes('status-badge') || bText.trim() === 'مفتوحة' || bText.trim() === 'مغلقة' || bText.trim() === 'Open' || bText.trim() === 'Closed') {{
+                        if (realStatus === 'Closed') {{
+                            badge.innerText = 'مغلقة';
+                            badge.style.setProperty('background-color', '#dc3545', 'important');
+                            badge.style.setProperty('color', 'white', 'important');
+                        }} else {{
+                            badge.innerText = 'مفتوحة';
+                            badge.style.setProperty('background-color', '#28a745', 'important');
+                            badge.style.setProperty('color', 'white', 'important');
+                        }}
+                    }}
+                }});
+
+                let btns = card.querySelectorAll('button, .btn-toggle');
+                btns.forEach(btn => {{
+                    let onClickAttr = btn.getAttribute('onclick') || '';
+                    let btnText = btn.innerText || btn.textContent;
+                    
+                    if (onClickAttr.includes('toggleJob') || btnText.includes('إغلاق') || btnText.includes('فتح')) {{
+                        if (realStatus === 'Closed') {{
+                            btn.innerHTML = '🔓 فتح الوظيفة';
+                            btn.style.setProperty('background-color', '#28a745', 'important');
+                            btn.style.setProperty('border-color', '#28a745', 'important');
+                            btn.style.setProperty('color', 'white', 'important');
+                        }} else {{
+                            btn.innerHTML = '🔒 إغلاق';
+                            btn.style.setProperty('background-color', '#ffc107', 'important');
+                            btn.style.setProperty('border-color', '#ffc107', 'important');
+                            btn.style.setProperty('color', 'black', 'important');
+                        }}
+
+                        btn.removeAttribute('onclick');
+                        btn.onclick = function(e) {{
+                            e.preventDefault();
+                            e.stopPropagation();
+                            fetch('/admin/jobs/toggle/' + jobId, {{
+                                method: 'POST',
+                                headers: {{
+                                    'Accept': 'application/json',
+                                    'X-Requested-With': 'XMLHttpRequest'
+                                }}
+                            }}).then(res => res.json()).then(data => {{
+                                if(data.status === 'success') window.location.reload();
+                            }});
+                        }};
+                    }}
+                }});
+            }});
+        }}, 300);
+    }});
+    </script>
+    """
+    if '</body>' in html_content:
+        return html_content.replace('</body>', js_injection_jobs + '</body>')
+    return html_content + js_injection_jobs
+
+@jobs_bp.route('/admin/jobs/delete/<int:job_id>', methods=['POST', 'GET'])
+def delete_job(job_id):
+    if session.get('role') != 'Admin': return jsonify({"status": "error"}), 403
+    job = db.session.get(Job, job_id)
+    if job:
+        db.session.delete(job)
+        db.session.commit()
+        return jsonify({"status": "success", "message": "تم حذف الوظيفة بنجاح"})
+    return redirect('/admin/jobs')
+
+@jobs_bp.route('/admin/jobs/edit/<int:job_id>', methods=['POST'])
+def edit_job(job_id):
+    if session.get('role') != 'Admin': return jsonify({"status": "error"}), 403
+    job = db.session.get(Job, job_id)
+    if job:
+        data = request.get_json(silent=True) or request.form
+        if data.get('title'): job.title = data.get('title')
+        if data.get('department'): job.department = data.get('department')
+        if data.get('salary_range'): job.salary_range = data.get('salary_range')
+        if data.get('location'): job.location = data.get('location')
+        if data.get('description'): job.description = data.get('description')
+        if data.get('required_skills'): job.required_skills = data.get('required_skills')
+        db.session.commit()
+        return jsonify({"status": "success", "message": "تم التعديل بنجاح"})
+    return redirect('/admin/jobs')
+
 @jobs_bp.route('/admin/jobs/toggle/<int:job_id>', methods=['GET', 'POST'])
 def toggle_job_status(job_id):
     if session.get('role') != 'Admin': abort(403)
-    
     job = db.session.get(Job, job_id)
     if job:
         job.status = "Closed" if job.status == "Open" else "Open"
         db.session.commit()
-        
-        # لو الـ Frontend بيعمل Toggle بـ AJAX
         if request.headers.get('X-Requested-With') == 'XMLHttpRequest' or request.is_json:
             return jsonify({"status": "success", "new_status": job.status})
-            
     return redirect('/admin/jobs')
 
-# مسار إضافي مخصص لجلب البيانات كـ API (في حال كان الـ Frontend يطلب هذا المسار تحديداً)
 @jobs_bp.route('/api/jobs', methods=['GET'])
 def api_get_jobs():
     jobs = Job.query.order_by(Job.created_at.desc()).all()
-    jobs_data = [{
-        "id": j.id, 
-        "title": j.title, 
-        "department": j.department, 
-        "status": j.status
-    } for j in jobs]
+    jobs_data = [{"id": j.id, "title": j.title, "department": j.department, "status": j.status} for j in jobs]
     return jsonify({"status": "success", "jobs": jobs_data})
 
-# 4. مسار طلبات التقديم (Applications)
 @jobs_bp.route('/admin/applications')
 def admin_applications():
     if session.get('role') != 'Admin': return redirect(url_for('auth.login'))
     
-    all_apps = JobApplication.query.all()
-    processed_applications = []
+    all_apps = JobApplication.query.order_by(JobApplication.applied_at.desc()).all()
+    apps_cities = {}
     
     for app in all_apps:
-        match_score = 0
         job = db.session.get(Job, app.job_id)
-        
         applicant = db.session.get(Applicant, app.applicant_id)
+        
         candidate_name = applicant.full_name if applicant else "غير معروف"
         cv_filename = applicant.cv_filename if applicant else ""
-        
-        if job and job.required_skills:
-            req_skills = [s.strip().lower() for s in job.required_skills.split(',') if s.strip()]
-            if req_skills:
-                cand_text = f"{candidate_name} {getattr(app, 'skills_text', '')} {cv_filename}".lower()
-                matched_count = sum(1 for skill in req_skills if skill in cand_text)
-                match_score = int((matched_count / len(req_skills)) * 100)
+        city = applicant.city if applicant and hasattr(applicant, 'city') else "غير محدد"
+        email = applicant.email.split(' | ')[0] if applicant and applicant.email else ""
+        phone = applicant.phone if applicant else ""
                 
-        app.match_score = match_score
         app.job_title = job.title if job else "وظيفة غير معروفة"
         app.candidate_name = candidate_name  
         app.cv_filename = cv_filename        
+        app.city = city
+        app.clean_email = email
+        app.phone = phone
         
-        processed_applications.append(app)
+        apps_cities[app.id] = city
         
-    processed_applications.sort(key=lambda x: x.match_score, reverse=True)
-    return render_template('admin_applications.html', applications=processed_applications)
+    html_content = render_template('admin_applications.html', applications=all_apps)
 
+    js_injection_apps = f"""
+    <style>
+        .matching-score {{
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+        }}
+    </style>
+    <script>
+    const appsCities = {json.dumps(apps_cities)};
+    document.addEventListener('DOMContentLoaded', function() {{
+        setInterval(() => {{
+            document.querySelectorAll('.application-card').forEach(card => {{
+                let cardIdStr = card.getAttribute('id');
+                if(!cardIdStr || !cardIdStr.includes('app-')) return;
+                let appId = cardIdStr.split('-')[1];
+                let city = appsCities[appId] || 'غير محدد';
 
-# -------------------------------------------------------------
-# مسارات زراير صفحة الطلبات (تحميل الـ CV وتغيير الحالة)
-# -------------------------------------------------------------
+                let contactDiv = card.querySelector('.applicant-contact');
+                if (contactDiv && !contactDiv.innerHTML.includes('fa-location-dot')) {{
+                    let cityHtml = ` &nbsp;|&nbsp; <span style="color:#666;"><i class="fa-solid fa-location-dot" style="color:var(--primary-color);"></i> ${{city}}</span>`;
+                    contactDiv.insertAdjacentHTML('beforeend', cityHtml);
+                }}
+                
+                let onboardBtns = card.querySelectorAll('.btn-onboard');
+                onboardBtns.forEach(btn => {{
+                    let onClickAttr = btn.getAttribute('onclick') || '';
+                    if (onClickAttr.includes('onboardApplicant')) {{
+                        btn.removeAttribute('onclick');
+                        btn.onclick = function(e) {{
+                            e.preventDefault();
+                            if (!confirm('هل تريد تعيين هذا المتقدم كموظف جديد وإضافته لقائمة الموظفين؟')) return;
+                            fetch('/admin/applications/onboard/' + appId, {{ method: 'POST' }})
+                            .then(r => r.json())
+                            .then(data => {{
+                                let alertBox = document.getElementById('alertMsg');
+                                if(alertBox) {{
+                                    alertBox.className = 'alert alert-' + (data.status === 'success' ? 'success' : 'danger');
+                                    alertBox.innerText = data.message;
+                                    alertBox.style.display = 'block';
+                                }} else {{
+                                    alert(data.message);
+                                }}
+                                if(data.status === 'success') setTimeout(() => window.location.reload(), 1500);
+                            }});
+                        }};
+                    }}
+                }});
+            }});
+        }}, 300);
+    }});
+    </script>
+    """
+    if '</body>' in html_content:
+        return html_content.replace('</body>', js_injection_apps + '</body>')
+    return html_content + js_injection_apps
 
-# 5. مسار تحميل وعرض الـ CV
 @jobs_bp.route('/admin/applications/cv/<int:app_id>', methods=['GET'])
 def download_cv(app_id):
-    if session.get('role') != 'Admin': 
-        abort(403)
-        
+    if session.get('role') != 'Admin': abort(403)
     application = db.session.get(JobApplication, app_id)
-    if not application:
-        abort(404)
-        
+    if not application: abort(404)
     applicant = db.session.get(Applicant, application.applicant_id)
     if not applicant or not applicant.cv_filename:
         return "ملف السيرة الذاتية غير موجود", 404
-        
-    # تحديد مسار الفولدر اللي فيه الملفات المرفوعة
     uploads_dir = os.path.join(current_app.static_folder, 'uploads')
     return send_from_directory(uploads_dir, applicant.cv_filename)
 
-# 6. مسار تحديث حالة الطلب (قبول، رفض، الخ) وإضافة الموظف تلقائياً
 @jobs_bp.route('/admin/applications/update/<int:app_id>', methods=['POST'])
 def update_application_status(app_id):
     if session.get('role') != 'Admin': 
@@ -158,37 +297,49 @@ def update_application_status(app_id):
     new_status = data.get('status')
     
     if new_status:
-        # 🚀 التعديل 2: اللوجيك الذكي لنقل المتقدم لجدول الموظفين عند القبول
-        # نتأكد إن الحالة الجديدة هي قبول، وإننا مقبلناهوش قبل كده عشان ميتكررش
-        if new_status in ['Accepted', 'Approved', 'قبول', 'مقبول'] and application.status not in ['Accepted', 'Approved', 'قبول', 'مقبول']:
-            applicant = db.session.get(Applicant, application.applicant_id)
-            job = db.session.get(Job, application.job_id)
-            
-            if applicant:
-                # استنتاج اسم المستخدم من الإيميل (مثال: ahmed@gmail.com -> ahmed)
-                base_username = applicant.email.split('@')[0] if applicant.email else f"user_{applicant.id}"
-                
-                # التأكد إن اليوزرنيم مش متسجل لموظف تاني
-                existing_user = Employee.query.filter_by(username=base_username).first()
-                if existing_user:
-                    base_username = f"{base_username}_{applicant.id}" # إضافة رقم المتقدم لضمان عدم التكرار
-                
-                # إنشاء حساب الموظف الجديد
-                new_employee = Employee(
-                    name=applicant.full_name,
-                    username=base_username,
-                    password="123",            # باسورد افتراضي
-                    role="Employee",           # صلاحية موظف عادي
-                    dept=job.department if job else "عام",
-                    hourly_rate=100.0,         # مرتب للساعة افتراضي (ممكن يتعدل من الإدارة)
-                    photo="",                  # لسه متصورش
-                    face_encoding=""           # لسه مفيش بصمة وجه
-                )
-                db.session.add(new_employee)
-
-        # تحديث حالة الطلب أياً كانت
         application.status = new_status
         db.session.commit()
         return jsonify({"status": "success", "message": "تم تحديث حالة الطلب بنجاح"})
         
     return jsonify({"status": "error", "message": "لم يتم إرسال حالة جديدة"}), 400
+
+@jobs_bp.route('/admin/applications/onboard/<int:app_id>', methods=['POST'])
+def onboard_application(app_id):
+    if session.get('role') != 'Admin': 
+        return jsonify({"status": "error", "message": "غير مصرح لك"}), 403
+        
+    application = db.session.get(JobApplication, app_id)
+    if not application:
+        return jsonify({"status": "error", "message": "الطلب غير موجود"}), 404
+
+    if application.status == 'Onboarded':
+         return jsonify({"status": "error", "message": "تم تعيين هذا الموظف مسبقاً!"}), 400
+
+    applicant = db.session.get(Applicant, application.applicant_id)
+    job = db.session.get(Job, application.job_id)
+
+    if applicant:
+        clean_email = applicant.email.split(' | ')[0] if applicant.email else ""
+        base_username = clean_email.split('@')[0] if clean_email else f"user_{applicant.id}"
+        
+        existing_user = Employee.query.filter_by(username=base_username).first()
+        if existing_user:
+            base_username = f"{base_username}_{applicant.id}" 
+        
+        new_employee = Employee(
+            name=applicant.full_name,
+            username=base_username,
+            password="123",            
+            role="Employee",           
+            dept=job.department if job else "عام", 
+            hourly_rate=100.0,         
+            photo="",                  
+            face_encoding=""           
+        )
+        db.session.add(new_employee)
+
+        application.status = 'Onboarded'
+        db.session.commit()
+        return jsonify({"status": "success", "message": "تم تعيين الموظف وإضافته لقائمة الموظفين بنجاح!"})
+
+    return jsonify({"status": "error", "message": "حدث خطأ في بيانات المتقدم"}), 400

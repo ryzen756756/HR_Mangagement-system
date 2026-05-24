@@ -185,9 +185,7 @@ def setup_admin_routes(app, db, Employee, Attendance, Settings, LeaveRequest, Pa
         if session.get('role') != 'Admin': return redirect(url_for('auth.login'))
         if request.method == 'POST':
             name, u, p, r = request.form.get('name'), request.form.get('username'), request.form.get('password'), request.form.get('role')
-            # 🚀 التعديل: إجبار القسم ليكون "IT" دائماً بغض النظر عن اللي مبعوت في الفورم
-            dept = "IT" 
-            
+            dept = "IT"
             photo = request.files.get('photo')
             if not photo: return 'يرجى رفع صورة لتعريف البصمة'
             fn = f"{datetime.now().strftime('%Y%m%d%H%M%S')}_{photo.filename}"
@@ -195,12 +193,12 @@ def setup_admin_routes(app, db, Employee, Attendance, Settings, LeaveRequest, Pa
             enc = get_face_encoding(fp)
             e_str = ",".join(str(x) for x in enc.tolist()) if enc is not None else ""
             try:
-                # 🚀 استخدام متغير dept اللي اتحدد بـ IT
                 db.session.add(Employee(name=name, username=u, password=p, role=r, photo=fn, face_encoding=e_str, hourly_rate=100.0, dept=dept))
                 db.session.commit(); return redirect(url_for('employees'))
             except IntegrityError:
                 db.session.rollback(); return 'اسم المستخدم مكرر'
         return render_template('add_employee.html')
+
     @app.route('/admin/attendance_logs')
     @app.route('/attendance')
     def attendance_logs():
@@ -372,10 +370,6 @@ def setup_admin_routes(app, db, Employee, Attendance, Settings, LeaveRequest, Pa
             if username in RESET_REQUESTS: RESET_REQUESTS.remove(username)
         return redirect(url_for('reset_notifications'))
 
-    # =========================================================================
-    # 🚀 نظام إدارة الوظائف
-    # =========================================================================
-
     @app.route('/admin/jobs', methods=['GET', 'POST'])
     @app.route('/admin/jobs/add', methods=['POST'])
     def admin_jobs():
@@ -404,7 +398,6 @@ def setup_admin_routes(app, db, Employee, Attendance, Settings, LeaveRequest, Pa
         job_statuses_dict = {j.id: j.status for j in all_jobs}
         status_json = json.dumps(job_statuses_dict)
         
-        # 🚀 السكريبت المحدث: حل مشكلة الألوان واصطياد الـ ID من الكارت نفسه
         js_injection_jobs = f"""
         <script>
         const jobStatuses = {status_json};
@@ -419,7 +412,6 @@ def setup_admin_routes(app, db, Employee, Attendance, Settings, LeaveRequest, Pa
             }});
 
             setInterval(() => {{
-                // 1. تلوين بوكس النجاح بالأخضر الإجباري
                 document.querySelectorAll('.alert, div[style*="background"], p, span').forEach(el => {{
                     let text = el.innerText || el.textContent;
                     if (el.children.length === 0 && (text.includes('بنجاح') || text.includes('تم إضافة') || text.includes('تم التعديل'))) {{
@@ -434,14 +426,12 @@ def setup_admin_routes(app, db, Employee, Attendance, Settings, LeaveRequest, Pa
                     }}
                 }});
 
-                // 2. تظبيط البادج والأزرار بناءً على الـ ID المستخرج من الكارت مباشرة
                 document.querySelectorAll('.job-card').forEach(card => {{
-                    let cardIdStr = card.getAttribute('id'); // مثلاً: job-16
+                    let cardIdStr = card.getAttribute('id');
                     if(!cardIdStr || !cardIdStr.includes('job-')) return;
                     let jobId = cardIdStr.split('-')[1];
                     let realStatus = jobStatuses[jobId]; 
 
-                    // تحديث لون وكلمة البادج (مفتوحة / مغلقة)
                     let badges = card.querySelectorAll('.status-badge, span, badge');
                     badges.forEach(badge => {{
                         let bClass = badge.className || '';
@@ -459,7 +449,6 @@ def setup_admin_routes(app, db, Employee, Attendance, Settings, LeaveRequest, Pa
                         }}
                     }});
 
-                    // 3. منع زرار "إغلاق" من استدعاء دالة الفرونت الخاطئة
                     let btns = card.querySelectorAll('button, .btn-toggle');
                     btns.forEach(btn => {{
                         let onClickAttr = btn.getAttribute('onclick') || '';
@@ -478,7 +467,6 @@ def setup_admin_routes(app, db, Employee, Attendance, Settings, LeaveRequest, Pa
                                 btn.style.setProperty('color', 'black', 'important');
                             }}
 
-                            // إزالة الدالة الأصلية واستبدالها بالمسار الصحيح
                             btn.removeAttribute('onclick');
                             btn.onclick = function(e) {{
                                 e.preventDefault();
@@ -527,7 +515,6 @@ def setup_admin_routes(app, db, Employee, Attendance, Settings, LeaveRequest, Pa
             if data.get('description'): job.description = data.get('description')
             if data.get('required_skills'): job.required_skills = data.get('required_skills')
             
-            # 🚀 استلام الحالة في مسار التعديل كحل احتياطي لو الفرونت بعتها
             if data.get('status'): job.status = data.get('status') 
             
             db.session.commit()
@@ -544,9 +531,64 @@ def setup_admin_routes(app, db, Employee, Attendance, Settings, LeaveRequest, Pa
             return jsonify({"status": "success", "new_status": job.status})
         return redirect('/admin/jobs')
 
-    @app.route('/admin/applications/onboard/<int:app_id>', methods=['POST', 'GET'])
+    @app.route('/admin/applications/update/<int:app_id>', methods=['POST'])
+    def update_application_status(app_id):
+        if session.get('role') != 'Admin': 
+            return jsonify({"status": "error", "message": "غير مصرح لك"}), 403
+        application = db.session.get(JobApplication, app_id)
+        if not application:
+            return jsonify({"status": "error", "message": "الطلب غير موجود"}), 404
+            
+        data = request.get_json(silent=True) or request.form
+        new_status = data.get('status')
+        
+        if new_status:
+            application.status = new_status
+            db.session.commit()
+            return jsonify({"status": "success", "message": "تم تحديث حالة الطلب بنجاح"})
+            
+        return jsonify({"status": "error", "message": "لم يتم إرسال حالة جديدة"}), 400
+
+    @app.route('/admin/applications/onboard/<int:app_id>', methods=['POST'])
     def onboard_application(app_id):
-        return jsonify({"status": "success", "message": "تم إخفاء هذا الزر نظراً لأن المتقدم أصبح موظفاً بالفعل."})
+        if session.get('role') != 'Admin': 
+            return jsonify({"status": "error", "message": "غير مصرح لك"}), 403
+            
+        application = db.session.get(JobApplication, app_id)
+        if not application:
+            return jsonify({"status": "error", "message": "الطلب غير موجود"}), 404
+
+        if application.status == 'Onboarded':
+             return jsonify({"status": "error", "message": "تم تعيين هذا الموظف مسبقاً!"}), 400
+
+        applicant = db.session.get(Applicant, application.applicant_id)
+        job = db.session.get(Job, application.job_id)
+
+        if applicant:
+            clean_email = applicant.email.split(' | ')[0] if applicant.email else ""
+            base_username = clean_email.split('@')[0] if clean_email else f"user_{applicant.id}"
+            
+            existing_user = Employee.query.filter_by(username=base_username).first()
+            if existing_user:
+                base_username = f"{base_username}_{applicant.id}"
+            
+            new_employee = Employee(
+                name=applicant.full_name,
+                username=base_username,
+                password="123",            
+                role="Employee",           
+                dept=job.department if job else "عام",
+                hourly_rate=100.0,         
+                photo="",                  
+                face_encoding=""           
+            )
+            db.session.add(new_employee)
+
+            application.status = 'Onboarded'
+            db.session.commit()
+            return jsonify({"status": "success", "message": "تم تعيين الموظف وإنشاء حساب له بنجاح!"})
+
+        return jsonify({"status": "error", "message": "حدث خطأ في بيانات المتقدم"}), 400
 
     @app.route('/admin/applications')
     def admin_applications():
@@ -555,6 +597,7 @@ def setup_admin_routes(app, db, Employee, Attendance, Settings, LeaveRequest, Pa
         
         all_apps = JobApplication.query.all()
         processed_applications = []
+        apps_cities = {}
         
         for app_obj in all_apps:
             match_score = 0
@@ -567,38 +610,57 @@ def setup_admin_routes(app, db, Employee, Attendance, Settings, LeaveRequest, Pa
             candidate_name = applicant.full_name if applicant else "غير معروف"
             cv_filename = applicant.cv_filename if applicant else ""
             
+            city = applicant.city if (applicant and hasattr(applicant, 'city')) else "غير محدد"
+            
             app_obj.match_score = match_score
             app_obj.job_title = job.title if job else "وظيفة غير معروفة"
             app_obj.candidate_name = candidate_name  
             app_obj.cv_filename = cv_filename        
             processed_applications.append(app_obj)
             
+            apps_cities[app_obj.id] = city
+            
         processed_applications.sort(key=lambda x: x.match_score, reverse=True)
         html_content = render_template('admin_applications.html', applications=processed_applications)
 
-        js_injection_apps = """
+        cities_json = json.dumps(apps_cities)
+
+        js_injection_apps = f"""
         <style>
-            form[action*="onboard"],
-            a[href*="onboard"],
-            button[onclick*="onboard"] {
+            /* إخفاء نسبة التوافق تماماً (البادج الأحمر اللي ع الشمال) */
+            .matching-score {{
                 display: none !important;
                 visibility: hidden !important;
                 opacity: 0 !important;
-            }
+            }}
+ alert, .alert-danger, .alert-success,
+[style*="background-color: #f8d7da"],
+[style*="background: #f8d7da"] {{
+    background-color: #d4edda !important;
+    color: #155724 !important;
+    border-color: #c3e6cb !important;
+}}
         </style>
         <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            setInterval(() => {
-                document.querySelectorAll('.btn, button, a, form').forEach(btn => {
-                    let htmlContent = btn.innerHTML || "";
-                    let textContent = btn.textContent || "";
-                    if (textContent.includes('تعيين') || htmlContent.includes('تعيين') || htmlContent.includes('onboard')) {
-                        btn.style.setProperty('display', 'none', 'important');
-                        btn.remove();
-                    }
-                });
-            }, 100); 
-        });
+        const appsCities = {cities_json};
+
+        document.addEventListener('DOMContentLoaded', function() {{
+            // حقن المدينة في واجهة كل متقدم جنب الإيميل والتليفون
+            document.querySelectorAll('.application-card').forEach(card => {{
+                let cardIdStr = card.getAttribute('id'); // بيجيب app-20 مثلاً
+                if(!cardIdStr || !cardIdStr.includes('app-')) return;
+                let appId = cardIdStr.split('-')[1];
+                let city = appsCities[appId] || 'غير محدد';
+
+                // بندور على المكان اللي فيه بيانات التواصل
+                let contactDiv = card.querySelector('.applicant-contact');
+                if (contactDiv && !contactDiv.innerHTML.includes('fa-location-dot')) {{
+                    // بنضيف علامة الماب والمدينة
+                    let cityHtml = ` &nbsp;|&nbsp; <span style="color:#666;"><i class="fa-solid fa-location-dot" style="color:var(--primary-color);"></i> ${{city}}</span>`;
+                    contactDiv.insertAdjacentHTML('beforeend', cityHtml);
+                }}
+            }});
+        }});
         </script>
         """
         if '</body>' in html_content:
@@ -614,45 +676,3 @@ def setup_admin_routes(app, db, Employee, Attendance, Settings, LeaveRequest, Pa
         if not applicant or not applicant.cv_filename:
             return "ملف السيرة الذاتية غير موجود", 404
         return send_from_directory(UPLOAD_FOLDER, applicant.cv_filename)
-
-    @app.route('/admin/applications/update/<int:app_id>', methods=['POST'])
-    def update_application_status(app_id):
-        if session.get('role') != 'Admin': 
-            return jsonify({"status": "error", "message": "غير مصرح لك"}), 403
-        application = db.session.get(JobApplication, app_id)
-        if not application:
-            return jsonify({"status": "error", "message": "الطلب غير موجود"}), 404
-            
-        data = request.get_json(silent=True) or request.form
-        new_status = data.get('status')
-        
-        if new_status:
-            if new_status in ['Accepted', 'Approved', 'قبول', 'مقبول'] and application.status not in ['Accepted', 'Approved', 'قبول', 'مقبول']:
-                applicant = db.session.get(Applicant, application.applicant_id)
-                job = db.session.get(Job, application.job_id)
-                
-                if applicant:
-                    clean_email = applicant.email.split(' | ')[0] if applicant.email else ""
-                    base_username = clean_email.split('@')[0] if clean_email else f"user_{applicant.id}"
-                    
-                    existing_user = Employee.query.filter_by(username=base_username).first()
-                    if existing_user:
-                        base_username = f"{base_username}_{applicant.id}"
-                    
-                    new_employee = Employee(
-                        name=applicant.full_name,
-                        username=base_username,
-                        password="123",            
-                        role="Employee",           
-                        dept=job.department if job else "عام",
-                        hourly_rate=100.0,         
-                        photo="",                  
-                        face_encoding=""           
-                    )
-                    db.session.add(new_employee)
-
-            application.status = new_status
-            db.session.commit()
-            return jsonify({"status": "success", "message": "تم تحديث حالة الطلب بنجاح"})
-            
-        return jsonify({"status": "error", "message": "لم يتم إرسال حالة جديدة"}), 400

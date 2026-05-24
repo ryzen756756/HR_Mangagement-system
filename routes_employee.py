@@ -37,7 +37,6 @@ def setup_employee_routes(app, db, Employee, Attendance, Settings, LeaveRequest,
         user_id = session.get('user_id')
         emp = db.session.get(Employee, user_id)
         
-        # 🚀 1. المنع القاطع: لو الموظف ملوش بصمة متسجلة، نرفض الحضور فوراً قبل فتح الكاميرا
         if not emp or not getattr(emp, 'face_encoding', None) or str(emp.face_encoding).strip() == "":
             return render_template_string('<script>alert("❌ عذراً، لا يمكنك تسجيل الحضور! يجب على الإدارة رفع صورة لك لتعريف بصمة الوجه أولاً."); window.location.href="/emp_dashboard";</script>')
             
@@ -50,7 +49,6 @@ def setup_employee_routes(app, db, Employee, Attendance, Settings, LeaveRequest,
                     return render_template_string(f'<script>alert("❌ أنت خارج النطاق! المسافة: {int(dist)} متر"); window.location.href="/emp_dashboard";</script>')
             except: pass
 
-        # لو الموظف له بصمة مسجلة، نفتح الكاميرا
         cap = cv2.VideoCapture(0)
         if not cap.isOpened(): return render_template_string('<script>alert("❌ خطأ في فتح الكاميرا!"); window.location.href="/emp_dashboard";</script>')
         for _ in range(5): cap.read()
@@ -61,14 +59,12 @@ def setup_employee_routes(app, db, Employee, Attendance, Settings, LeaveRequest,
         fp = os.path.join(UPLOAD_FOLDER, fn); cv2.imwrite(fp, frame)
         
         try:
-            # 🚀 2. المطابقة الإجبارية: لازم الصورة اللي التقطت تكون مطابقة لبصمة وجهه
             if face_recognition:
                 clean = emp.face_encoding.replace('[', '').replace(']', '').replace('\n', '')
                 known = np.array([float(x.strip()) for x in clean.split(",") if x.strip()])
                 curr = face_recognition.face_encodings(face_recognition.load_image_file(fp))
                 
                 if not curr or not face_recognition.compare_faces([known], curr[0], tolerance=0.6)[0]:
-                    # حذف الصورة الخاطئة عشان متملاش مساحة السيرفر
                     if os.path.exists(fp): os.remove(fp)
                     return render_template_string('<script>alert("❌ الوجه غير مطابق لبصمة الموظف المسجلة!"); window.location.href="/emp_dashboard";</script>')
             else:

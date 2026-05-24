@@ -10,14 +10,10 @@ from flask import (
     url_for,
 )
 
-# 1. تعريف الـ Blueprint باسم 'auth'
 auth_bp = Blueprint("auth", __name__)
 
-# نترك المجموعة هنا لتسجيل طلبات إعادة التعيين
 RESET_REQUESTS = set()
 
-
-# 2. مسار تسجيل الدخول
 @auth_bp.route("/", methods=["GET", "POST"])
 def login():
     from models import Employee
@@ -39,7 +35,6 @@ def login():
                 "role": user.role,
             })
 
-            # التوجيه للـ Routes اللي في ملف app.py الرئيسي مباشرة
             if user.role == "Admin":
                 return redirect(url_for("dashboard"))
             else:
@@ -49,7 +44,6 @@ def login():
 
     original_html = render_template("login.html")
 
-    # استخدام 'auth.forgot_password' المطبقة لاسم البلوبرنت صح
     magic_button = f"""<div style="text-align: center; margin-top: 10px;">
         <a href="{url_for('auth.forgot_password')}" style="color: #666; font-size: 0.85em; text-decoration: none; font-family: Arial;">نسيت كلمة المرور؟ 🔐</a>
     </div>"""
@@ -62,8 +56,6 @@ def login():
 
     return original_html + magic_button
 
-
-# 3. مسار نسيت كلمة المرور
 @auth_bp.route("/forgot_password", methods=["GET", "POST"])
 def forgot_password():
     from models import Employee
@@ -96,8 +88,6 @@ def forgot_password():
     """
     return render_template_string(html_content)
 
-
-# 4. تسجيل الخروج
 @auth_bp.route("/logout")
 def logout():
     session.clear()
